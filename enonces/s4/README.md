@@ -1,15 +1,17 @@
 # Séance 4 : protéger la Bourse
 
-Vendredi 22 janvier 2027, 8h15 à 12h00 et 13h00 à 15h15. L'après-midi, c'est la Note 2.
+Vendredi 22 janvier 2027. L'après-midi, c'est la Note 2. Le déroulé de la journée est dans le support « Séance 4 », sur Moodle : c'est celui qui est projeté, et il renvoie vers chaque énoncé ci-dessous.
 
-| Heure | Bloc | Énoncé |
-|---|---|---|
-| 9h05 | Atelier refresh tokens (60 min) | [Une session qui survit au quart d'heure, pas au vol](01-refresh-tokens.md) |
-| 10h15 | Rate limiting et throttling (50 min) | [Le bot qui achète en 200 ms](02-rate-limiting.md) |
-| 11h05 | Cache (55 min) | [Le lancement de Cycle](03-cache.md) |
-| 13h00 | Consignes de la Note 2 (10 min) | [`docs/notes/note-2.md`](../../docs/notes/note-2.md) |
+| Bloc | Énoncé |
+|---|---|
+| Atelier refresh tokens | [Une session qui survit au quart d'heure, pas au vol](01-refresh-tokens.md) |
+| Rate limiting et throttling | [Le bot qui achète en 200 ms](02-rate-limiting.md) |
+| Cache | [Le lancement de Cycle](03-cache.md) |
+| Consignes de la Note 2 | [`docs/notes/note-2.md`](../../docs/notes/note-2.md) |
 
-La Revue piégée n°3 (8h15), le Ticket du Game Designer (10h15) et le sujet de la Note 2 (13h10) se lisent sur Moodle, à l'heure.
+La Revue piégée n°3, le Ticket du Game Designer et le sujet de la Note 2 s'ouvrent sur Moodle au moment voulu.
+
+Vous tenez aussi `journal-s4.md`, à la racine du dépôt du binôme, comme les journaux des Séances précédentes : l'atelier refresh tokens dit comment.
 
 En binôme, comme depuis la Séance 3, dans le dépôt du binôme. En arrivant, conteneurs démarrés (`npm run up`, puis `npm run doctor`), récupérez les énoncés du jour depuis le dépôt du cours, sur le poste qui code ; la commande est la même sur les deux postes, qui ont chacun le remote `cours` depuis la Séance 3 :
 

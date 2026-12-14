@@ -8,7 +8,19 @@ Aujourd'hui, la Bourse aux épaves et l'Inventaire se séparent. Le **Service Bo
 2. le Service Inventaire la reçoit dans sa file `inventaire.vente-conclue`, transfère l'Objet, puis **acquitte** ;
 3. RabbitMQ livre **au moins une fois** : une Vente conclue déjà appliquée ne s'applique pas deux fois (**clé de déduplication**) ; un traitement qui échoue est **réessayé** (`inventaire.vente-conclue.attente.2000ms`), puis rangé dans la **file des messages en échec** (`inventaire.vente-conclue.echecs`).
 
-Le Familier est autorisé. Vous devez pouvoir dire, pour chaque étape, ce qui se passe si le service tombe juste avant, et juste après.
+Le Familier est autorisé. Vous devez pouvoir dire, pour chaque étape, ce qui se passe si le service tombe juste avant, et juste après : à la mise en commun, je désigne qui répond dans chaque binôme, écran fermé.
+
+## Votre journal de la Séance
+
+Créez `journal-s5.md` à la racine du dépôt du binôme. Deux entrées, que l'énoncé place, chacune en une phrase écrite avant d'ouvrir le Familier :
+
+```markdown
+## Avant de coder : <la question posée>
+
+<votre réponse, en une phrase>
+```
+
+Les entrées « Familier » de l'atelier (ce qu'il a proposé ; ce que vous avez gardé, modifié ou rejeté ; pourquoi) vont directement dans le Journal du Familier de la Note 3, `docs/journal-du-familier/note-3.md` : l'atelier en est la première partie.
 
 ## Étape 0 : un point de départ commun (3 min)
 
@@ -75,6 +87,8 @@ Lisez, en vous partageant les fichiers (6 minutes) :
 2. `src/application/ports/depot-objets.ts` : le port, et sa promesse sur la clé de déduplication ; `src/infrastructure/postgres/depot-objets-postgres.ts` la tient avec une transaction et une clé primaire ;
 3. `src/infrastructure/messagerie/` : `message-vente-conclue.ts` valide le message à la frontière, avec Zod ; `consommateur.ts` appelle le use case, puis acquitte ; `topologie.ts` déclare les files.
 
+**Avant de coder**, dans `journal-s5.md` : quelle clé de déduplication allez-vous prendre, l'identifiant du message ou l'Annonce ? Pourquoi celle-là, et que laisserait passer l'autre ? Une phrase.
+
 À vous : dans `src/application/transferer-l-objet.ts`, écrivez `executer`, en suivant le commentaire. Le test « la Dupe », dans `test/application/transferer-l-objet.test.ts`, raconte ce que la clé de déduplication empêche : lisez-le avant d'écrire.
 
 <!-- parcours : travail -->
@@ -116,7 +130,9 @@ Dans un troisième, le Service Inventaire :
 node service-inventaire/src/main.ts --reinitialiser
 ```
 
-Puis, dans le vôtre, le script de la Dupe, contre les deux services cette fois. Il rejoue la course à l'achat de la Séance 1, puis la Dupe de la Séance 5 : le gagnant revend l'Objet, et la première Vente conclue est publiée une seconde fois. Il finit en échec (code 1) si la Dupe a été empêchée, et en code 2 s'il n'a pas pu conclure (« Service Inventaire injoignable : contrôle impossible ») :
+Puis, dans le vôtre, le script de la Dupe, contre les deux services cette fois. Il rejoue la course à l'achat de la Séance 1, puis la Dupe de la Séance 5 : le gagnant revend l'Objet, et la première Vente conclue est publiée une seconde fois. Il finit en échec (code 1) si la Dupe a été empêchée, et en code 2 s'il n'a pas pu conclure (« Service Inventaire injoignable : contrôle impossible »).
+
+**Avant de le lancer**, dans `journal-s5.md`, votre prédiction : la Vente conclue publiée une seconde fois finira-t-elle acquittée, réessayée ou dans `inventaire.vente-conclue.echecs` ? Chez qui sera l'Objet à la fin ? Une phrase.
 
 <!-- parcours : attendu 1 -->
 ```bash
@@ -127,13 +143,15 @@ npm run dupe -- --bourse
 curl -s http://127.0.0.1:3200/objets/o-module-kessa
 ```
 
-Ouvrez http://127.0.0.1:15672 (`guest`, `guest`), onglet « Queues » : combien de messages dans `inventaire.vente-conclue.echecs` ?
+Ouvrez http://127.0.0.1:15672 (`guest`, `guest`), onglet « Queues » : combien de messages dans `inventaire.vente-conclue.echecs` ? Votre prédiction était-elle juste ? Sinon, qu'aviez-vous manqué ?
 
 ## S'il vous reste du temps
 
 Arrêtez le Service Inventaire (Ctrl+C), achetez une Annonce (`npm run dupe -- --bourse` en achète une, puis s'arrête en code 2 : l'Inventaire est injoignable), regardez la file `inventaire.vente-conclue` dans l'interface de RabbitMQ, puis relancez le Service Inventaire (sans `--reinitialiser`). Où était la Vente conclue pendant ce temps ? Et si l'Inventaire n'avait jamais démarré, sans file liée à l'échange : où serait-elle ? Cherchez `mandatory` dans `rabbitmq.ts`.
 
 ## Mise en commun (7 min)
+
+Committez, `journal-s5.md` compris. Pour chaque question, je désigne qui répond dans un binôme, écran fermé, de préférence celui qui n'a pas tenu le clavier.
 
 - Le Service Bourse tombe juste après avoir publié un message, avant de noter `publie_le`. Que se passe-t-il au redémarrage ? Qui doit s'en accommoder ?
 - Pourquoi la clé de déduplication est-elle l'Annonce, et pas l'identifiant du message ?

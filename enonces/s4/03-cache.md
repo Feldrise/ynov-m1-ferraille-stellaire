@@ -26,6 +26,8 @@ npm run charge
 
 Notez les requêtes par seconde et les temps de réponse (médiane, 99 %). Vous les comparerez à l'étape 7.
 
+**Avant de coder**, dans `journal-s4.md`, votre prédiction : avec le cache applicatif, le débit sera multiplié par combien, à peu près ? Et qu'est-ce que le cache économise, exactement : la base, le réseau, le calcul ? Une phrase chacun.
+
 ## Étape 2 : les fournitures (2 min)
 
 ```bash
@@ -60,7 +62,9 @@ Dans `depot-annonces-avec-cache.ts`, écrivez `annoncesActives` :
 
 ## Étape 4 : invalider (2 min)
 
-Une mise en vente ou une vente change la liste. Dans `enregistrerMiseEnVente` et `enregistrerVente`, appelez `this.invalider()`, qui change la version : les pages de l'ancienne version ne seront plus jamais lues, elles expireront seules. Avant ou après l'écriture à la source ? Pensez à une lecture qui arrive entre les deux. Sans invalidation, le test de contrat « la liste suit les écritures » échoue.
+Une mise en vente ou une vente change la liste. Dans `enregistrerMiseEnVente` et `enregistrerVente`, appelez `this.invalider()`, qui change la version : les pages de l'ancienne version ne seront plus jamais lues, elles expireront seules.
+
+**Avant de coder**, dans `journal-s4.md` : invalider avant ou après l'écriture à la source ? Pensez à une lecture qui arrive entre les deux. Une phrase chacun. Sans invalidation, le test de contrat « la liste suit les écritures » échoue.
 
 ## Étape 5 : le cache HTTP (2 min)
 
@@ -107,7 +111,7 @@ npm run charge
 curl -si "http://127.0.0.1:3100/annonces?parPage=2"
 ```
 
-Copiez l'ETag de la réponse, et redemandez la page avec `-H 'if-none-match: "<l ETag>"'` : quel statut, quel corps ?
+Copiez l'ETag de la réponse, et redemandez la page avec `-H 'if-none-match: "<l ETag>"'` : quel statut, quel corps ? Comparez la mesure à votre prédiction de l'étape 1, dans `journal-s4.md`.
 
 ## S'il vous reste du temps
 
@@ -115,6 +119,8 @@ Arrêtez Redis (`docker compose stop redis`), puis `curl -s http://127.0.0.1:310
 
 ## Mise en commun (5 min)
 
-- Vos deux mesures, au tableau : qu'a gagné le cache ? Sur quoi exactement : la base, le réseau, le calcul ?
+Committez, `journal-s4.md` compris. Je désigne qui répond dans chaque binôme, écran fermé.
+
+- Vos deux mesures, au tableau, à côté de votre prédiction : qu'a gagné le cache ? Sur quoi exactement : la base, le réseau, le calcul ?
 - Une vente pendant que la page est en cache : combien de temps un Joueur peut-il voir une Annonce déjà vendue, avec le cache applicatif ? Avec `max-age=5` ? Que se passe-t-il s'il clique sur « Acheter » ?
 - Pourquoi ce cache vit-il derrière le port `DepotAnnonces`, et pas dans le use case « Lister les Annonces » ? Qu'est-ce qui changerait si c'était une règle du jeu ?

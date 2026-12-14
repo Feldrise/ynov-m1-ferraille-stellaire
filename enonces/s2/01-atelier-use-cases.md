@@ -11,7 +11,25 @@ Ce matin, ton Domain sait refuser un prix nul ou l'achat de sa propre Annonce, m
 - Les tests des use cases utilisent les adapters en mémoire : aucun `vi.mock`, aucune base, aucun HTTP.
 - Comme en Séance 1 : syntaxe effaçable (pas de `constructor(private x)`), imports relatifs en `.ts`, `npm test` et `npm run typecheck` verts à chaque étape.
 
-Le Familier est autorisé. Tu dois pouvoir dire, pour chaque ligne, dans quelle couche elle est et pourquoi.
+Le Familier est autorisé. Tu dois pouvoir dire, pour chaque ligne, dans quelle couche elle est et pourquoi : à la mise en commun, je désigne qui répond dans chaque binôme, écran fermé.
+
+## Ton journal de la Séance
+
+Crée `journal-s2.md` à la racine de ton dépôt et tiens-le toute la journée, au même format que `journal-s1.md` :
+
+```markdown
+## Avant de coder : <la question posée>
+
+<ta réponse, en une phrase, écrite avant d'ouvrir le Familier>
+
+## Familier : <le bloc, par exemple Atelier use cases>
+
+- Proposé : <ce que le Familier a proposé ou affirmé>
+- Gardé, modifié ou rejeté : <ta décision>
+- Pourquoi : <ce que tu as vérifié, et comment>
+```
+
+Cet atelier en demande deux « avant de coder », aux étapes 2 et 4 ; une entrée « Familier » si ton Familier t'a servi.
 
 ## Étape 0 : le Domain commun et les fournitures (4 min)
 
@@ -27,6 +45,8 @@ npm test && npm run typecheck
 ```
 
 `git commit` peut répondre « rien à valider » : ton Domain était déjà committé, le tag le garde quand même. Pour comparer plus tard : `git diff mon-domain-s1 -- service-bourse/src/domain`.
+
+Le Domain de référence contient une règle que nous n'avons pas eu le temps d'écrire en Séance 1 (le Ticket du Game Designer) : la Taxe de Bourse vaut 2 % pendant le premier week-end du Cycle, de son lancement au lundi 0 h (UTC), et 5 % le reste du temps. Lis `TaxeDeBourse.applicableLe(instant, debutDuCycle)` et ses tests, dans `test/domain/taxe-de-bourse.test.ts` : c'est elle qui donne son rôle à l'`Horloge` à l'étape 4.
 
 Puis les fournitures :
 
@@ -76,9 +96,9 @@ export interface DepotAnnonces {
 }
 ```
 
-Complète `DepotAnnoncesEnMemoire` : `nouvelIdentifiant`, `enregistrerMiseEnVente`, `enregistrerVente`. Il garde des **lignes** (des objets simples), pas tes entités : deux lectures de la même Annonce rendent deux copies distinctes, comme une base. C'est lui qui refuse la seconde écriture.
+**Avant de coder**, dans `journal-s2.md` : le dépôt en mémoire gardera des lignes et rendra une copie neuve à chaque lecture, pas tes entités elles-mêmes. Pourquoi ? Que cacherait un dépôt qui rend toujours la même instance d'Annonce ? Une phrase.
 
-Pourquoi des copies ? Garde ta réponse pour la mise en commun.
+Complète `DepotAnnoncesEnMemoire` : `nouvelIdentifiant`, `enregistrerMiseEnVente`, `enregistrerVente`. Il garde des **lignes** (des objets simples), pas tes entités : deux lectures de la même Annonce rendent deux copies distinctes, comme une base. C'est lui qui refuse la seconde écriture.
 
 ## Étape 3 : Mettre en vente (8 min)
 
@@ -106,6 +126,8 @@ export class AcheterUneAnnonce {
 }
 ```
 
+**Avant de coder**, dans `journal-s2.md` : un second acheteur tente d'acheter une Annonce déjà vendue. À quelle ligne du use case ci-dessous sera-t-il arrêté, par quelle couche, et aura-t-il été débité ? Une phrase.
+
 Dans l'ordre : charger l'Annonce (`AnnonceIntrouvable`) ; demander à l'Annonce la Vente conclue, avec la Taxe de Bourse applicable à l'heure de l'horloge ; débiter l'acheteur du prix ; enregistrer la vente ; créditer le vendeur du net. Le use case ne lit jamais `new Date()` : c'est le rôle de l'horloge.
 
 Les tests, dans `test/application/acheter-une-annonce.test.ts` : le début est fourni, avec les adapters en mémoire, une horloge de test (le mardi 15 décembre, Cycle 4 lancé le vendredi 4 à 18h00) et le premier test, la vente à 190 Crédits (l'acheteur paie 190, le vendeur touche 181, l'Objet change de propriétaire). À toi d'écrire les deux `it.todo` :
@@ -120,4 +142,4 @@ Les tests, dans `test/application/acheter-une-annonce.test.ts` : le début est f
 
 ## Mise en commun (7 min)
 
-Committe (`git add service-bourse && git commit`). Je projette un use case : y a-t-il une seule règle du jeu dedans ? Combien de millisecondes pour les tests ? Pourquoi le dépôt en mémoire rend-il des copies ?
+Ton Familier t'a servi ? Une entrée « Familier » dans `journal-s2.md`. Committe (`git add service-bourse journal-s2.md && git commit`). Je projette un use case, et son auteur, que je désigne, le défend écran fermé : y a-t-il une seule règle du jeu dedans ? Combien de millisecondes pour les tests ? Puis je désigne qui répond, dans un autre binôme : pourquoi le dépôt en mémoire rend-il des copies ?

@@ -4,6 +4,8 @@ Seul ou en binôme, 45 minutes : 3 minutes pour récupérer le dépôt, 36 minut
 
 Tu donnes deux fois la même demande à ton Familier, sur le même code : une fois sur un dépôt **sans cadre**, une fois après lui avoir donné un **glossaire**, deux **ADR** et des **tests d'architecture**. Puis on compare. Le but n'est pas d'obtenir le bon code : c'est de mesurer ce que le cadre change.
 
+Tu travailles dans `~/familier-2`, mais ton `journal-s2.md` reste dans ton dépôt du cours, `~/ferraille` : c'est là que tu le complètes et que tu le committes.
+
 ## Récupérer le dépôt (3 min)
 
 Le dépôt de l'atelier est le Service Bourse tel qu'on l'a écrit ce matin, sans glossaire, sans ADR, sans `AGENTS.md` et sans tests d'architecture. Il s'installe **hors** de ton dépôt du cours, pour que ton Familier ne voie pas le `GLOSSARY.md` et l'`AGENTS.md` du cours. Depuis la racine de ton dépôt du cours, conteneurs démarrés :
@@ -76,7 +78,7 @@ mkdir -p docs/adr
 cp ~/ferraille/enonces/s2/fournitures/adr-0002-une-annonce-n-est-jamais-effacee.md docs/adr/0002-une-annonce-n-est-jamais-effacee.md
 ```
 
-Le premier, `docs/adr/0001-<la-decision>.md`, c'est toi qui le décides : **la règle de dépendance du Service Bourse** (le Domain ne dépend de rien, l'Application déclare des ports, l'Infrastructure les implémente). Son contexte est donné, reprends-le tel quel : « Le Legacy calculait la Taxe de Bourse dans ses routes, au milieu du SQL : impossible de la tester sans PostgreSQL, et trois endroits à modifier pour le Ticket du premier week-end du Cycle. Le Service Bourse doit se tester sans base ni HTTP, et changer de base sans toucher aux règles. » Même méthode que le glossaire pour la décision et ses conséquences, une question à la fois, avec le modèle `~/ferraille/docs/modeles/adr.md`. Un ADR tient sur un écran. Le Familier rédige ; toi, tu décides et tu relis.
+Le premier, `docs/adr/0001-<la-decision>.md`, c'est toi qui le décides : **la règle de dépendance du Service Bourse** (le Domain ne dépend de rien, l'Application déclare des ports, l'Infrastructure les implémente). Son contexte est donné, reprends-le tel quel : « Le Legacy calculait la Taxe de Bourse dans ses routes, au milieu du SQL : impossible de la tester sans PostgreSQL, et trois endroits à modifier pour réduire la taxe le premier week-end du Cycle. Le Service Bourse doit se tester sans base ni HTTP, et changer de base sans toucher aux règles. » Même méthode que le glossaire pour la décision et ses conséquences, une question à la fois, avec le modèle `~/ferraille/docs/modeles/adr.md`. Un ADR tient sur un écran. Le Familier rédige ; toi, tu décides et tu relis.
 
 ## Étape 5 : l'AGENTS.md et les tests d'architecture (3 min)
 
@@ -106,6 +108,8 @@ Lis les règles du fichier : ce sont celles de la règle de dépendance, vérifi
 
 ## Étape 6 : la même demande, avec le cadre (12 min)
 
+**Avant de relancer**, dans `journal-s2.md` : laquelle des quatre lignes de ta grille va changer, d'après toi, et grâce à quoi (glossaire, ADR, tests d'architecture) ? Laquelle ne changera pas ? Une phrase.
+
 **Nouvelle** conversation, même phrase, mot pour mot, toujours sans précision. Puis :
 
 ```bash
@@ -113,8 +117,10 @@ git switch -c avec-cadre && git add -A && git commit -m "Retirer une Annonce, av
 bash ~/ferraille/enonces/s2/fournitures/relever.sh avec-cadre
 ```
 
-Remplis la colonne « avec cadre ». Garde ta grille : c'est le genre d'observation qu'on met dans un Journal du Familier.
+Remplis la colonne « avec cadre », puis une entrée « Familier » dans `journal-s2.md` : ce que le Familier a proposé avec le cadre, ce que tu gardes ou rejettes, et pourquoi. Ta prédiction était-elle juste ? C'est le genre d'entrée qu'on met dans le Journal du Familier de la Note 1.
 
 ## Mise en commun (6 min)
 
-Deux binômes comparent leurs deux colonnes au tableau. Sur quelles lignes le résultat a-t-il changé ? Qu'est-ce qui a changé grâce au glossaire, grâce aux ADR, grâce aux tests d'architecture ? Ce qui n'a pas changé : qu'aurait-il fallu écrire, et où ?
+Deux binômes comparent leurs deux colonnes au tableau ; dans chacun, je désigne qui répond, écran fermé. Sur quelles lignes le résultat a-t-il changé ? Qu'est-ce qui a changé grâce au glossaire, grâce aux ADR, grâce aux tests d'architecture ? Ce qui n'a pas changé : qu'aurait-il fallu écrire, et où ?
+
+Puis, dans `~/ferraille` : `git add journal-s2.md && git commit`.

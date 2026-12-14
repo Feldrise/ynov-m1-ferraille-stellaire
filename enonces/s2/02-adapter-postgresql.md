@@ -32,7 +32,9 @@ La suite passe sur ton adapter en mémoire (sinon, corrige-le d'abord : c'est la
 
 ## Étape 3 : lire la mise en vente (4 min)
 
-`enregistrerMiseEnVente` est écrite dans `depot-annonces-postgres.ts`. Lis-la : un `insertInto` Kysely, puis le `catch`. Si deux mises en vente du même Objet arrivent en même temps, l'index unique `annonce_active_par_objet` refuse la seconde avec le code PostgreSQL `23505`, et l'adapter le traduit en `ObjetDejaEnVente`, une erreur du Domain. Pourquoi ne pas laisser remonter l'erreur de `pg` telle quelle ? Garde ta réponse pour la mise en commun.
+`enregistrerMiseEnVente` est écrite dans `depot-annonces-postgres.ts`. Lis-la : un `insertInto` Kysely, puis le `catch`. Si deux mises en vente du même Objet arrivent en même temps, l'index unique `annonce_active_par_objet` refuse la seconde avec le code PostgreSQL `23505`, et l'adapter le traduit en `ObjetDejaEnVente`, une erreur du Domain.
+
+Dans `journal-s2.md`, avant l'étape 4 : pourquoi ne pas laisser remonter l'erreur de `pg` telle quelle ? Qui devrait la reconnaître, sinon ? Une phrase.
 
 ## Étape 4 : enregistrerVente et son verrou (22 min)
 
@@ -57,6 +59,8 @@ trx.insertInto("vente").values({ annonce_id: ..., prix: vente.prix.montant, ... 
 
 Le test « la Dupe : deux copies de la même Annonce achetées au même instant » doit passer : les deux copies ont passé l'invariant du Domain, c'est ta transaction qui tranche. Puis toute la suite : `npm test`.
 
+**Avant la mise en commun**, dans `journal-s2.md`, ta prédiction : si l'on retire `.forUpdate()`, le test de la Dupe passe-t-il encore ? S'il échoue, sur quelle erreur ? Une phrase. Ne le lance pas : je le fais devant vous.
+
 ## S'il te reste du temps
 
 - Branche ta racine de composition sur PostgreSQL : `creerBase(url)` et `installerSchema(url)` sont dans `connexion.ts`.
@@ -65,4 +69,4 @@ Le test « la Dupe : deux copies de la même Annonce achetées au même instant 
 
 ## Mise en commun (6 min)
 
-Committe. Je retire `.forUpdate()` devant vous et je relance la suite : que se passe-t-il, et pourquoi ? Puis je projette deux adapters du même port, côte à côte, et la racine de composition qui les branche : combien de lignes a-t-il fallu changer dans les use cases pour passer de l'un à l'autre ? Prépare une phrase : où vit la règle « une Annonce ne se vend qu'une fois » dans le Domain, où elle vit dans l'adapter PostgreSQL, et pourquoi il faut les deux.
+Committe, `journal-s2.md` compris. Je retire `.forUpdate()` devant vous et je relance la suite : que se passe-t-il, et pourquoi ? Ta prédiction était-elle juste ? Sinon, qu'avais-tu manqué ? Puis je projette deux adapters du même port, côte à côte, et la racine de composition qui les branche : combien de lignes a-t-il fallu changer dans les use cases pour passer de l'un à l'autre ? Prépare une phrase, je désigne qui la dit, écran fermé : où vit la règle « une Annonce ne se vend qu'une fois » dans le Domain, où elle vit dans l'adapter PostgreSQL, et pourquoi il faut les deux.

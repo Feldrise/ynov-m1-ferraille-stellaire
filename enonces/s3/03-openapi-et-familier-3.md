@@ -43,7 +43,9 @@ cp ~/familier-3/src/infrastructure/http/*.ts service-bourse/src/infrastructure/h
 
 Dans tous les cas, `npm test` et `npm run typecheck` ; s'ils sont rouges, corrigez le minimum pour qu'ils compilent, sans encore juger le contenu.
 
-## Étape 4 : vous vérifiez (8 min)
+## Étape 4 : vous vérifiez (9 min)
+
+**Avant de vérifier**, dans `journal-s3.md` : d'après ce que vous savez de la Bourse et de ce que le Familier a pu deviner, laquelle des six lignes du tableau ci-dessous a le plus de chances d'être fausse, et pourquoi ? Une phrase.
 
 Relancez le Service Bourse sur le jeu de démonstration (`node service-bourse/src/main.ts --reinitialiser`). Pour chaque ligne, lisez ce que dit **le contrat généré** (`/docs`), puis faites la requête (bouton *Try it out* de Swagger UI, ou `curl`) et comparez.
 
@@ -58,12 +60,12 @@ Relancez le Service Bourse sur le jeu de démonstration (`node service-bourse/sr
 
 Pour l'achat comme `lyra` : `{"acheteurId":"lyra"}`. Un exemple inventé par le Familier (`o-123`, `annonce-42`) n'existe pas dans le jeu de démonstration : c'est une ligne fausse, qu'il faut remplacer par un identifiant qui existe (voir `jeu-de-demonstration.ts`).
 
-## Étape 5 : corriger (4 min)
+## Étape 5 : corriger (5 min)
 
 Corrigez chaque ligne fausse du tableau dans `schemas.ts` ou `routes-annonces.ts`. `npm test` et `npm run typecheck` : verts. Committez : `git diff HEAD~1` montre ce que le Familier a écrit et ce que vous avez gardé.
 
-Gardez une entrée « décision » pour votre Journal du Familier (modèle dans `docs/modeles/journal-du-familier.md`) : ce qu'il a proposé, ce que vous avez gardé, modifié ou rejeté, et pourquoi. Celle-ci servira en Note 2.
+Puis une entrée « Familier » dans `journal-s3.md` : ce qu'il a proposé, ce que vous avez gardé, modifié ou rejeté, et pourquoi. Votre prédiction était-elle juste ? Cette entrée servira au Journal du Familier de la Note 2 (modèle dans `docs/modeles/journal-du-familier.md`).
 
 ## Lecture croisée (6 min)
 
-Échangez avec le binôme voisin : chacun ouvre le `/docs` de l'autre, sur son poste, choisit **une** phrase ou **un** exemple, et le vérifie en direct contre son API. Vous avez 4 minutes pour trouver une ligne inexacte ; on en met deux en commun.
+Échangez avec le binôme voisin : chacun ouvre le `/docs` de l'autre, sur son poste, choisit **une** phrase ou **un** exemple, et le vérifie en direct contre son API. Vous avez 4 minutes pour trouver une ligne inexacte ; on en met deux en commun, par celui que je désigne dans le binôme, écran fermé.

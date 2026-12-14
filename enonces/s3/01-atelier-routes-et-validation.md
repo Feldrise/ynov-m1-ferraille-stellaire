@@ -11,7 +11,7 @@ Depuis la Séance 2, le Service Bourse sait mettre en vente et acheter, mais seu
 - Ce que l'API renvoie est un **objet de transfert** décrit par un schéma Zod, jamais une entité telle quelle.
 - Comme toujours : syntaxe effaçable, imports relatifs en `.ts`, `npm test` et `npm run typecheck` verts à la fin de chaque étape.
 
-Le Familier est autorisé. Vous devez pouvoir dire, pour chaque ligne, si elle valide la **forme** d'une requête ou une **règle** du jeu.
+Le Familier est autorisé. Vous devez pouvoir dire, pour chaque ligne, si elle valide la **forme** d'une requête ou une **règle** du jeu : à la mise en commun, je désigne qui répond dans le binôme, écran fermé.
 
 ## Former le binôme (5 min)
 
@@ -33,6 +33,24 @@ cp ~/ferraille/.env .env
 ```
 
 Le `.env` n'est pas dans Git : sa copie garde les ports du dépôt du cours de ce poste.
+
+## Votre journal de la Séance
+
+Sur le poste qui code, créez `journal-s3.md` à la racine du dépôt du binôme : un seul pour vous deux, tenu toute la journée, au même format qu'en Séances 1 et 2. Chaque entrée « avant de coder » porte l'initiale de qui l'a écrite : alternez.
+
+```markdown
+## Avant de coder : <la question posée> (<initiale>)
+
+<votre réponse, en une phrase, écrite avant d'ouvrir le Familier>
+
+## Familier : <le bloc, par exemple Atelier routes et validation>
+
+- Proposé : <ce que le Familier a proposé ou affirmé>
+- Gardé, modifié ou rejeté : <votre décision>
+- Pourquoi : <ce que vous avez vérifié, et comment>
+```
+
+Cet atelier en demande deux : une « avant de coder » à l'étape 2, une prédiction à l'étape 4.
 
 ## Étape 0 : un point de départ commun (4 min)
 
@@ -84,7 +102,9 @@ Lisez la route modèle, `GET /annonces` : le schéma de la requête (`querystrin
 1. Dans `schemas.ts`, écrivez `versVenteConclueDto` : les Crédits deviennent des nombres (`vente.prix.montant`), la date une chaîne ISO 8601 (`toISOString()`).
 2. Dans `routes-annonces.ts`, écrivez `GET /annonces/:annonceId` sur le modèle de la première : `params: ParametresAnnonce`, réponse `200: AnnonceDto`, use case `service.consulterUneAnnonce`.
 
-## Étape 2 : mettre un Objet en vente (6 min)
+## Étape 2 : mettre un Objet en vente (7 min)
+
+**Avant de coder**, dans `journal-s3.md` : la règle « un Joueur ne met en vente que ses propres Objets » ira-t-elle dans le schéma Zod, dans la route, dans le use case ou dans le Domain ? Pourquoi là ? Une phrase.
 
 1. Dans `schemas.ts`, écrivez `CorpsMiseEnVente` : `objetId` et `vendeurId` sont des `identifiant`, `prix` un entier strictement positif d'un million de Crédits au plus (`z.number().int().positive().max(1_000_000)`). Le `vendeurId` dans le corps est **provisoire** : à 13h15, le vendeur deviendra le Joueur authentifié.
 2. Écrivez `POST /annonces` : `body: CorpsMiseEnVente`, réponse `201: AnnonceDto`, use case `service.mettreEnVente`. Une création répond **201** et dit où trouver la ressource créée :
@@ -99,9 +119,13 @@ return reply.code(201).header("location", `/annonces/${annonce.id}`).send(versAn
 
 `npm test` et `npm run typecheck` : verts.
 
-## Étape 4 : en vrai (6 min)
+## Étape 4 : en vrai (7 min)
 
-Les tests d'architecture, avec les règles de la Séance 2 et une de plus (`http-sans-adapters-sortants`) : `(cd service-bourse && npx depcruise src --config .dependency-cruiser.cjs)`. Puis, dans un second terminal, le Service Bourse : `node service-bourse/src/main.ts`. Dans le premier :
+Les tests d'architecture, avec les règles de la Séance 2 et une de plus (`http-sans-adapters-sortants`) : `(cd service-bourse && npx depcruise src --config .dependency-cruiser.cjs)`.
+
+**Avant de lancer les requêtes ci-dessous**, votre prédiction dans `journal-s3.md` : pour le prix de -500 Crédits, puis pour la Carte de navigation de kessa vendue par zephyr, qui refusera (Zod ou le Domain), et avec quel code de statut ? Une phrase.
+
+Puis, dans un second terminal, le Service Bourse : `node service-bourse/src/main.ts`. Dans le premier :
 
 ```bash
 curl -s "http://127.0.0.1:3100/annonces?parPage=2"
@@ -111,7 +135,7 @@ curl -s -X POST http://127.0.0.1:3100/annonces -H "content-type: application/jso
   -d '{"objetId":"o-carte-kessa","vendeurId":"zephyr","prix":50}'
 ```
 
-Notez, pour la mise en commun : qui a refusé le prix de -500 Crédits (Zod ou le Domain) ? Qui a refusé de vendre la Carte de navigation de kessa ? Avec quel code de statut ? Ouvrez aussi http://127.0.0.1:3100/docs : ce contrat, personne ne l'a écrit à la main.
+Comparez à votre prédiction : qui a refusé le prix de -500 Crédits ? Qui a refusé de vendre la Carte de navigation de kessa ? Avec quel code de statut ? Si vous vous êtes trompés, notez sur quoi. Ouvrez aussi http://127.0.0.1:3100/docs : ce contrat, personne ne l'a écrit à la main.
 
 ## S'il vous reste du temps
 
@@ -120,4 +144,4 @@ Notez, pour la mise en commun : qui a refusé le prix de -500 Crédits (Zod ou l
 
 ## Mise en commun (7 min)
 
-Committez (`git add -A && git commit`). Puis : que valide Zod, que refuse le Domain, et pourquoi ne pas tout faire au même endroit ? Que perdrait-on à renvoyer l'entité `Annonce` telle quelle ? Avec Joi, ou avec Pydantic dans un service Python, où vivrait `CorpsMiseEnVente` ? Et cette réponse 500 à l'étape 4 ?
+Votre Familier vous a servi ? Une entrée « Familier » dans `journal-s3.md`. Committez (`git add -A && git commit`), journal compris. Je désigne qui répond, écran fermé : que valide Zod, que refuse le Domain, et pourquoi ne pas tout faire au même endroit ? Que perdrait-on à renvoyer l'entité `Annonce` telle quelle ? Avec Joi, ou avec Pydantic dans un service Python, où vivrait `CorpsMiseEnVente` ? Et cette réponse 500 à l'étape 4 ?

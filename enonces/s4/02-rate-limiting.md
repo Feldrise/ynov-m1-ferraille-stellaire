@@ -23,6 +23,8 @@ npm run typecheck
 
 ## Étape 2 : compter par Joueur (4 min)
 
+**Avant de coder**, dans `journal-s4.md` : la question 1 du Ticket. Par quoi compter, l'adresse IP ou le Joueur, et quelle précision du Ticket le tranche ? Une phrase chacun, avant de lire la suite.
+
 Dans `limitation-de-debit.ts`, écrivez `parJoueur` : la clé est `joueur:<JoueurId>` quand l'en-tête porte un jeton d'accès valide (`await jetons.joueurAuthentifie(request.headers.authorization)`), sinon celle de `parAdresseIp(request)`. Pourquoi vérifier le jeton, plutôt que lire son `sub` sans vérifier la signature ?
 
 ## Étape 3 : limiter l'achat, et le dire en Problem Details (5 min)
@@ -69,7 +71,9 @@ done ; echo
 curl -si -X POST http://127.0.0.1:3100/annonces/a-inconnue/achat -H "authorization: Bearer $J"
 ```
 
-Lisez les en-têtes de la dernière réponse : `retry-after`, `x-ratelimit-limit`, `x-ratelimit-remaining`, `x-ratelimit-reset`. Arrêtez le Service Bourse, relancez-le, et rejouez : le compteur a-t-il survécu ? Où vit-il ?
+Lisez les en-têtes de la dernière réponse : `retry-after`, `x-ratelimit-limit`, `x-ratelimit-remaining`, `x-ratelimit-reset`.
+
+**Avant de relancer**, dans `journal-s4.md`, votre prédiction : si vous arrêtez le Service Bourse et le relancez, le compteur de lyra survit-il ? Pourquoi ? Puis arrêtez le Service Bourse, relancez-le, et rejouez aussitôt (la fenêtre dure 10 secondes) : le compteur a-t-il survécu ? Où vit-il ? Votre prédiction était-elle juste ?
 
 ## S'il vous reste du temps
 
@@ -77,7 +81,7 @@ Le sujet de la Note 2 vous demandera de protéger aussi l'ouverture de session. 
 
 ## Mise en commun (10 min)
 
-Sur le Ticket :
+Committez, `journal-s4.md` compris. Sur le Ticket, je désigne qui répond dans chaque binôme, écran fermé :
 
 - Trois achats en dix secondes par Joueur : le bot du Ticket est-il arrêté ? Et s'il dispose de vingt comptes ? Et de vingt adresses IP ?
 - Fenêtre fixe, fenêtre glissante, seau à jetons : laquelle laisse passer une rafale de six achats à cheval sur deux fenêtres ?

@@ -44,9 +44,11 @@ if (probleme.status === 401) {
 }
 ```
 
-## Étape 4 : vert, et le jeton forgé (2 min)
+## Étape 4 : vert, et le jeton forgé (3 min)
 
-`npm test` et `npm run typecheck` : verts. Relancez le Service Bourse, puis `npm run forger -- --bourse` : il forge un jeton avec « secret », comme ce matin contre le Legacy. Que répond le Service Bourse ?
+`npm test` et `npm run typecheck` : verts. `npm run forger -- --bourse` forge un jeton avec « secret », comme ce matin contre le Legacy. **Avant de le lancer**, votre prédiction dans `journal-s3.md` : que répondra le Service Bourse, et quelle vérification, précisément, fera échouer le jeton ? Une phrase.
+
+Relancez le Service Bourse, puis `npm run forger -- --bourse`. Ce qu'il répond est-il ce que vous aviez prédit ?
 
 ## S'il vous reste du temps
 
@@ -61,6 +63,8 @@ curl -s -X POST http://127.0.0.1:3100/annonces -H "authorization: Bearer $J" \
 Dans Swagger UI, le bouton *Authorize* accepte le même jeton.
 
 ## Mise en commun (3 min)
+
+Committez, `journal-s3.md` compris. Je désigne qui répond, écran fermé :
 
 - Pourquoi l'acheteur ne peut-il plus venir du corps, même si le client du jeu « envoie toujours le bon » ?
 - Sans `algorithms: ["HS256"]`, qui choisirait l'algorithme de vérification ?

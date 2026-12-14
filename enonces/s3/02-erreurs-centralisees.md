@@ -19,7 +19,7 @@ Tu centralises la traduction des erreurs : **un seul endroit** décide qu'une er
 
 `type`, `title`, `status`, `detail` et `instance` sont ceux de la RFC ; `trace` (l'identifiant de la requête dans nos journaux) et `erreurs` (le détail d'une requête invalide) sont nos membres d'extension.
 
-## Étape 1 : reproduire le Ticket (3 min)
+## Étape 1 : reproduire le Ticket (4 min)
 
 Service Bourse lancé (`node service-bourse/src/main.ts`) :
 
@@ -29,6 +29,8 @@ curl -si -X POST http://127.0.0.1:3100/annonces/a-bobine-zephyr/achat \
 ```
 
 zephyr achète sa propre Annonce. Notez le statut et le corps. Que voit le Joueur ? Que lit un attaquant dans le message ?
+
+**Avant de coder**, dans `journal-s3.md` : pour fermer le Ticket, combien de fichiers allez-vous modifier, lesquels, et dans quelles couches ? Le Domain changera-t-il ? Une phrase.
 
 ## Étape 2 : les fournitures et le branchement (2 min)
 
@@ -49,7 +51,7 @@ app.setNotFoundHandler(routeInconnue);
 
 ## Étape 3 : la table de traduction (6 min)
 
-D'abord sur papier, en binôme : pour chaque erreur, quel statut, et pourquoi en une phrase ?
+D'abord dans `journal-s3.md`, avant de toucher au code, en binôme : pour chaque erreur, quel statut, et pourquoi en une phrase ?
 
 | Erreur | 403, 409 ou 422 ? | Pourquoi |
 |---|---|---|
@@ -81,9 +83,9 @@ Une erreur 500 ne dit rien au Joueur, mais l'équipe doit pouvoir la retrouver. 
 
 ## Étape 5 : vert, et le Ticket fermé (5 min)
 
-`npm test` et `npm run typecheck` : verts. Les tests fournis ont **ma** réponse pour la table : si vous n'êtes pas d'accord avec l'un de mes statuts, gardez le vôtre dans le tableau papier, avec sa phrase, pour la mise en commun.
+`npm test` et `npm run typecheck` : verts. Les tests fournis ont **ma** réponse pour la table : si vous n'êtes pas d'accord avec l'un de mes statuts, gardez le vôtre dans le tableau de `journal-s3.md`, avec sa phrase, pour la mise en commun.
 
-Relancez le Service Bourse et le `curl` de l'étape 1 : statut, type de contenu, corps. Le Ticket est-il fermé ?
+Relancez le Service Bourse et le `curl` de l'étape 1 : statut, type de contenu, corps. Le Ticket est-il fermé ? En combien de fichiers, comparé à votre prédiction ?
 
 Puis une vraie erreur interne : arrêtez PostgreSQL, demandez les Annonces, et regardez le terminal du serveur.
 
@@ -101,4 +103,4 @@ Envoyez `{"objetId":"o-pile-zephyr","vendeurId":"zephyr","prix":-500}` à `POST 
 
 ## Mise en commun (6 min)
 
-Vos statuts au tableau, surtout là où vous n'êtes pas d'accord avec les tests. Puis : qu'est-ce qui part dans la réponse, qu'est-ce qui part dans les journaux, et pourquoi ? Le Domain sait-il qu'il existe un code 422 ?
+Committez, `journal-s3.md` compris. Vos statuts au tableau, surtout là où vous n'êtes pas d'accord avec les tests : je désigne qui défend la ligne, écran fermé. Puis : qu'est-ce qui part dans la réponse, qu'est-ce qui part dans les journaux, et pourquoi ? Le Domain sait-il qu'il existe un code 422 ?

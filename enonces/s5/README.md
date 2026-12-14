@@ -1,13 +1,15 @@
 # Séance 5 : deux services, une queue, un Incident de Cycle
 
-Lundi 8 février 2027, 8h00 à 12h00 et 13h00 à 15h00. De 10h20 à 14h50, c'est la Note 3.
+Lundi 8 février 2027. Le déroulé de la journée est dans le support « Séance 5 », sur Moodle : c'est celui qui est projeté, et il renvoie vers chaque énoncé ci-dessous.
 
-| Heure | Bloc | Énoncé |
-|---|---|---|
-| 8h50 | Atelier asynchrone (70 min) | [La Vente conclue traverse la station](01-atelier-asynchrone.md) |
-| 10h10 | Consignes de la Note 3 (10 min) | [`docs/notes/note-3.md`](../../docs/notes/note-3.md) |
+| Bloc | Énoncé |
+|---|---|
+| Atelier asynchrone, en binôme | [La Vente conclue traverse la station](01-atelier-asynchrone.md) |
+| Note 3 | consignes et grille : [`docs/notes/note-3.md`](../../docs/notes/note-3.md) |
 
-La Revue piégée n°4 (8h00) se lit sur Moodle. Votre fiche d'Incident de Cycle vous est remise au tirage, à 11h00.
+La Revue piégée n°4 s'ouvre sur Moodle au moment voulu. Votre fiche d'Incident de Cycle vous est remise au tirage.
+
+Vous tenez aussi `journal-s5.md`, à la racine du dépôt du binôme, comme les journaux des Séances précédentes : l'atelier dit où.
 
 En binôme, dans le dépôt du binôme. En arrivant, conteneurs démarrés (`npm run up`, puis `npm run doctor`), récupérez les énoncés du jour depuis le dépôt du cours, sur le poste qui code ; la commande est la même sur les deux postes, qui ont chacun le remote `cours` depuis la Séance 3 :
 

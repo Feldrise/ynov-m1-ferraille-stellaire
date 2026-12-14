@@ -10,7 +10,26 @@ Depuis la Séance 3, le jeton d'accès expire au bout de 15 minutes, et seul `np
 
 Un refresh token qui sert deux fois a été copié : c'est le **rejeu**. On ne sait pas qui, du Joueur ou du voleur, s'en sert en second : on révoque toute la **famille** (tous les refresh tokens de cette session), et chacun doit rouvrir une session avec son mot de passe.
 
-Le Familier est autorisé. Vous devez pouvoir dire pourquoi chaque refus est dans cet ordre, et ce que le dépôt garde (et ne garde pas) d'un refresh token.
+Le Familier est autorisé. Vous devez pouvoir dire pourquoi chaque refus est dans cet ordre, et ce que le dépôt garde (et ne garde pas) d'un refresh token : à la mise en commun, je désigne qui répond dans chaque binôme, écran fermé.
+
+## Votre journal de la Séance
+
+Créez `journal-s4.md` à la racine du dépôt du binôme et tenez-le toute la journée, au même format que les journaux des Séances précédentes :
+
+```markdown
+## Avant de coder : <la question posée>
+
+- <prénom> : <sa réponse, en une phrase, écrite avant d'ouvrir le Familier et avant d'en parler>
+- <prénom> : <la sienne>
+
+## Familier : <le bloc, par exemple Atelier refresh tokens>
+
+- Proposé : <ce que le Familier a proposé ou affirmé>
+- Gardé, modifié ou rejeté : <votre décision>
+- Pourquoi : <ce que vous avez vérifié, et comment>
+```
+
+Chacun écrit sa phrase « avant de coder » seul : c'est ce qui vous dit, avant moi, si vous avez compris la même chose. Cet atelier en demande une, à l'étape 2, et une entrée « Familier » à la fin.
 
 ## Étape 0 : un point de départ commun (3 min)
 
@@ -55,6 +74,8 @@ Tout est branché, sauf deux use cases. Lisez, dans cet ordre, en vous partagean
 
 ## Étape 2 : renouveler et fermer (12 min)
 
+**Avant de coder**, dans `journal-s4.md` : dans le tableau ci-dessous, la famille révoquée est testée **avant** le refresh token déjà utilisé. Pourquoi cet ordre ? Pensez à un Joueur qui renouvelle après avoir fermé sa session. Une phrase chacun.
+
 Dans `renouveler-la-session.ts`, écrivez `executer`. Le dépôt rend un refresh token par son empreinte (`sessions.utiliser(jetons.empreinte(refreshToken))`) : c'est ce qu'il **était** juste avant, et le dépôt le marque utilisé du même coup. Refusez, dans cet ordre, par un `RefreshTokenRefuse` qui porte exactement ce message :
 
 | Le refresh token est... | Message |
@@ -86,7 +107,7 @@ npm test
 npm run typecheck
 ```
 
-Verts : committez (`git add -A && git commit -m "Sessions : rotation et rejeu"`).
+Votre Familier a écrit `executer` ou le test du vol ? Une entrée « Familier » dans `journal-s4.md` : qu'a-t-il proposé, et l'avez-vous vérifié par le test du vol ? Verts : committez (`git add -A && git commit -m "Sessions : rotation et rejeu"`).
 
 ## S'il vous reste du temps
 
@@ -116,6 +137,8 @@ npm run recette
 ```
 
 ## Mise en commun (6 min)
+
+Je désigne qui répond, écran fermé, en commençant par celui qui n'a pas tenu le clavier.
 
 - Pourquoi le dépôt garde-t-il l'empreinte du refresh token, et pas sa valeur ?
 - Pourquoi révoquer **toute** la famille au rejeu, et pas seulement le refresh token rejoué ?
